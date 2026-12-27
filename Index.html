@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FolioForge | Build Your Presence</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- AUTHENTICATION -->
+    <section class="auth-screen" id="authScreen">
+        <div class="auth-card">
+            <div class="brand">
+                <div class="brand-icon">F</div>
+                <span>FolioForge</span>
+            </div>
+
+            <h1 id="authTitle">Welcome back.</h1>
+            <p id="authSubtitle">Sign in to continue building your portfolio.</p>
+
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="email" id="authEmail" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="authPassword" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group hidden" id="nameField">
+                    <label>Your name</label>
+                    <input type="text" id="ownerName" placeholder="Your full name">
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="authSubmit">
+                    Sign In
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                <span id="switchText">Don't have an account?</span>
+                <button type="button" id="switchAuth">Create account</button>
+            </p>
+            <p class="auth-message" id="authMessage"></p>
+        </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div class="app hidden" id="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand sidebar-brand">
+                <div class="brand-icon">F</div>
+                <span>FolioForge</span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="dashboard">
+                    <span>◫</span> Dashboard
+                </button>
+                <button class="nav-item" data-page="editor">
+                    <span>✎</span> Portfolio Editor
+                </button>
+                <button class="nav-item" data-page="preview">
+                    <span>◉</span> Live Preview
+                </button>
+            </nav>
+
+            <div class="sidebar-label">ACCOUNT</div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item" data-page="settings">
+                    <span>⚙</span> Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile-mini">
+                    <div class="avatar" id="sidebarAvatar">U</div>
+                    <div>
+                        <strong id="sidebarName">Your Name</strong>
+                        <small>Portfolio Owner</small>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / <span id="breadcrumbPage">Dashboard</span></p>
+                    <h2 id="pageHeading">Dashboard</h2>
+                </div>
+                <button class="btn btn-primary" data-go="editor">
+                    Edit Portfolio →
+                </button>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-card">
+                    <div>
+                        <span class="eyebrow">YOUR CREATIVE SPACE</span>
+                        <h1>Build something worth showing.</h1>
+                        <p>Your skills, experiences and projects deserve a place of their own.</p>
+                        <button class="btn btn-light" data-go="editor">
+                            Start editing →
+                        </button>
+                    </div>
+                    <div class="welcome-decoration">F.</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Projects</span>
+                        <strong id="projectCount">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Skills</span>
+                        <strong id="skillCount">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Education entries</span>
+                        <strong id="educationCount">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Experience entries</span>
+                        <strong id="experienceCount">0</strong>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Your portfolio</h3>
+                        <p>Keep your professional profile up to date.</p>
+                    </div>
+                    <button class="btn btn-outline" data-go="preview">View Preview</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="empty-state">
+                        <div class="empty-icon">✦</div>
+                        <h3>Your story starts here.</h3>
+                        <p>Add your information and turn it into a professional portfolio.</p>
+                        <button class="btn btn-primary" data-go="editor">Build My Portfolio</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PORTFOLIO EDITOR -->
+            <section class="page" id="editor">
+
+                <div class="editor-intro">
+                    <h3>Portfolio Editor</h3>
+                    <p>Tell your story. Add your work. Make it yours.</p>
+                </div>
+
+                <form id="portfolioForm">
+
+                    <!-- PERSONAL INFORMATION -->
+                    <div class="editor-card">
+                        <div class="editor-card-heading">
+                            <div>
+                                <span class="section-number">01</span>
+                                <h3>Personal Information</h3>
+                            </div>
+                            <p>Introduce yourself.</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="fullName" placeholder="Your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Professional Title</label>
+                                <input type="text" id="professionalTitle" placeholder="e.g. Web Developer">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" placeholder="you@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" id="location" placeholder="City, Country">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Profile Picture URL</label>
+                                <input type="url" id="profileImage" placeholder="https://example.com/photo.jpg">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>About Me</label>
+                                <textarea id="about" rows="5" placeholder="Write a little about yourself, your interests and your goals..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EDUCATION -->
+                    <div class="editor-card">
+                        <div class="editor-card-heading">
+                            <div>
+                                <span class="section-number">02</span>
+                                <h3>Education</h3>
+                            </div>
+                            <p>Your academic journey.</p>
+                        </div>
+
+                        <div id="educationList" class="dynamic-list"></div>
+
+                        <button type="button" class="btn btn-outline add-btn" id="addEducation">
+                            + Add Education
+                        </button>
+                    </div>
+
+                    <!-- SKILLS -->
+                    <div class="editor-card">
+                        <div class="editor-card-heading">
+                            <div>
+                                <span class="section-number">03</span>
+                                <h3>Skills</h3>
+                            </div>
+                            <p>What are you good at?</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Add a Skill</label>
+                            <div class="input-action">
+                                <input type="text" id="skillInput" placeholder="e.g. HTML, CSS, Communication">
+                                <button type="button" class="btn btn-primary" id="addSkill">Add</button>
+                            </div>
+                        </div>
+                        <div class="tag-container" id="skillTags"></div>
+                    </div>
+
+                    <!-- EXPERIENCE -->
+                    <div class="editor-card">
+                        <div class="editor-card-heading">
+                            <div>
+                                <span class="section-number">04</span>
+                                <h3>Experience</h3>
+                            </div>
+                            <p>Work, internships and volunteering.</p>
+                        </div>
+
+                        <div id="experienceList" class="dynamic-list"></div>
+
+                        <button type="button" class="btn btn-outline add-btn" id="addExperience">
+                            + Add Experience
+                        </button>
+                    </div>
+
+                    <!-- PROJECTS -->
+                    <div class="editor-card">
+                        <div class="editor-card-heading">
+                            <div>
+                                <span class="section-number">05</span>
+                                <h3>Projects</h3>
+                            </div>
+                            <p>Showcase what you've created.</p>
+                        </div>
+
+                        <div id="projectsList" class="dynamic-list"></div>
+
+                        <button type="button" class="btn btn-outline add-btn" id="addProject">
+                            + Add Project
+                        </button>
+                    </div>
+
+                    <!-- ACHIEVEMENTS -->
+                    <div class="editor-card">
+                        <div class="editor-card-heading">
+                            <div>
+                                <span class="section-number">06</span>
+                                <h3>Achievements</h3>
+                            </div>
+                            <p>Celebrate your milestones.</p>
+                        </div>
+
+                        <div id="achievementsList" class="dynamic-list"></div>
+
+                        <button type="button" class="btn btn-outline add-btn" id="addAchievement">
+                            + Add Achievement
+                        </button>
+                    </div>
+
+                    <!-- SOCIAL LINKS -->
+                    <div class="editor-card">
+                        <div class="editor-card-heading">
+                            <div>
+                                <span class="section-number">07</span>
+                                <h3>Social Links</h3>
+                            </div>
+                            <p>Connect with your audience.</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>LinkedIn URL</label>
+                                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+                            </div>
+
+                            <div class="form-group">
+                                <label>GitHub URL</label>
+                                <input type="url" id="github" placeholder="https://github.com/...">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Personal Website</label>
+                                <input type="url" id="website" placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="editor-actions">
+                        <button type="button" class="btn btn-outline" data-go="preview">
+                            Preview Portfolio
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Save Portfolio
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- LIVE PREVIEW -->
+            <section class="page" id="preview">
+                <div class="preview-toolbar">
+                    <div>
+                        <h3>Live Preview</h3>
+                        <p>See how your portfolio looks to visitors.</p>
+                    </div>
+                    <button class="btn btn-outline" id="copyPortfolioLink">Copy Link</button>
+                </div>
+
+                <div class="portfolio-preview" id="portfolioPreview">
+                    <div class="preview-empty">
+                        <h2>Your portfolio will appear here.</h2>
+                        <p>Fill in your details in the editor to get started.</p>
+                        <button class="btn btn-primary" data-go="editor">Open Editor</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page" id="settings">
+                <div class="editor-card">
+                    <div class="editor-card-heading">
+                        <div>
+                            <span class="section-number">⚙</span>
+                            <h3>Account Settings</h3>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Name</label>
+                        <input type="text" id="settingsName">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="settingsEmail" disabled>
+                    </div>
+
+                    <button class="btn btn-primary" id="saveSettings">Save Changes</button>
+                </div>
+            </section>
+
+            <footer class="app-footer">
+                <p>Made with care using <strong>FolioForge</strong>.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- MESSAGE MODAL -->
+    <div class="modal-overlay hidden" id="messageModal">
+        <div class="modal-card">
+            <div class="modal-icon">✦</div>
+            <h3 id="messageTitle">Notice</h3>
+            <p id="messageText"></p>
+            <button class="btn btn-primary" id="messageOkBtn">Okay</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
